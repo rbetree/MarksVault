@@ -210,7 +210,14 @@ npm test
 ## 🔐 隐私与权限
 
 - 数据存储：GitHub Token 存在 `browser.storage.sync`（便于跨设备），其余业务数据在 `browser.storage.local`。
-- 权限最小化：仅使用 `bookmarks` / `storage`（Chromium 额外使用 `favicon` 读取网站图标）及 GitHub API 的 `https://api.github.com/*` 访问权限。
+- 权限最小化，manifest 仅声明以下权限：
+  - `bookmarks`：读取和管理浏览器书签。
+  - `storage`：保存扩展设置与业务数据。
+  - `activeTab`：点击扩展图标打开 popup 时临时获取当前标签页访问权，「更新为当前网址」据此读取 URL 与标题。
+  - `notifications`：发送书签变更、同步状态与备份提醒通知。
+  - `alarms`：运行每日备份检查定时任务。
+  - `favicon`：仅 Chromium/Edge 声明，通过浏览器内置 `_favicon` 端点读取网站图标。
+- 主机权限仅 `https://api.github.com/*`，用于访问 GitHub API。
 - Firefox 图标回退：不请求第三方 favicon 服务，书签图标使用本地默认图标占位，书签域名不会发送给图标服务商。
 
 ## 📚 更多文档
