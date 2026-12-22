@@ -1,0 +1,54 @@
+name: Bug 报告
+description: 报告一个可复现的问题
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 发生了什么，期望是什么
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开...
+        2. 点击...
+        3. 出现...
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: 浏览器
+      options:
+        - Chrome
+        - Edge
+        - Firefox
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: browser-version
+    attributes:
+      label: 浏览器版本
+      placeholder: 例如 Chrome 131
+  - type: input
+    id: version
+    attributes:
+      label: MarksVault 版本
+      placeholder: 例如 v1.6.1
+    validations:
+      required: true
+  - type: dropdown
+    id: sync-target
+    attributes:
+      label: 同步目标
+      options:
+        - GitHub 私有仓库备份
+        - 推送到 menav
+        - 选择性推送到指定仓库
+        - 未使用同步
+        - 其他

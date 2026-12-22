@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: README
+    url: https://github.com/rbetree/MarksVault#readme
+    about: 使用问题先查 README
