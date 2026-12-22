@@ -10,6 +10,8 @@
 
 [![License](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](https://www.gnu.org/licenses/agpl-3.0.html)
 [![GitHub stars](https://img.shields.io/github/stars/rbetree/MarksVault)](https://github.com/rbetree/MarksVault/stargazers)
+[![CI](https://github.com/rbetree/MarksVault/actions/workflows/build.yml/badge.svg)](https://github.com/rbetree/MarksVault/actions/workflows/build.yml)
+[![GitHub Release](https://img.shields.io/github/v/release/rbetree/MarksVault)](https://github.com/rbetree/MarksVault/releases)
 
 > MarksVault 是为现代浏览器设计的高级书签管理扩展。它旨在解决浏览器原生书签功能的局限性，为用户提供更强大、更灵活的书签管理体验。
 > 通过将书签数据安全地存储在用户自己的 GitHub 私有仓库中，确保您的数据安全且完全受您控制。
@@ -61,7 +63,7 @@
 - **推送书签** - 支持将书签推送到指定 GitHub 仓库
 - **项目集成** - 与 [menav](https://github.com/rbetree/menav) 项目集成
 
-> [menav](https://github.com/rbetree/menav) 是一个使用 GitHub Pages 托管的个人导航站；可自动化上传书签到 [menav](https://github.com/rbetree/menav) 中自动构建书签页，欢迎 fork 使用
+与 [menav](https://github.com/rbetree/menav) 的联动链路：MarksVault 任务将书签导出为标准浏览器书签 HTML，推送到 menav 仓库的 `bookmarks/` 目录；menav 的 GitHub Actions 检测到书签文件后自动导入转换，构建并发布书签导航页。两边靠目录与文件约定解耦，无需共享代码。
 
 > 
 
@@ -231,3 +233,4 @@ npm test
 ## License
 
 本项目采用 [AGPL-3.0](LICENSE) 开源协议。
+

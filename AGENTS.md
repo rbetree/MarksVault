@@ -18,6 +18,11 @@ MarksVault is a browser extension built with WXT (Vite), React, TypeScript, and 
 - `npm run zip:all`: Build + zip all supported browsers (release artifacts).
 - `npm run typecheck` / `npm run lint` / `npm test`
 
+## Branch & Commit Conventions
+
+- GitHub Flow: branch from latest `main` as `feat/<topic>`, `fix/<topic>`, `docs/<topic>` or `chore/<topic>`; merge back via Pull Request, never push `main` directly. See [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md).
+- Conventional Commits 1.0.0: `<type>[optional scope]: <description>` (e.g. `feat(task): ...`, `fix(backup): ...`).
+
 ## Development Workflow
 
 - **Version Bump per Milestone**: Every time a part of development is completed (feature slice, bug fix batch, refactor, etc.), the extension version **MUST** be bumped before the build is handed over for testing. Bump `version` in BOTH `package.json` and `package-lock.json` (root + `packages[""]`). Minor version for new features/improvements (e.g. `1.1.0 -> 1.2.0`), patch version for bug fixes only (e.g. `1.2.0 -> 1.2.1`). The UI reads the version dynamically via `browser.runtime.getManifest().version`, so no UI changes are needed. Verify the bump by checking `"version"` in `.output/<target>/manifest.json` after `npm run build`.
